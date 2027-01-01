@@ -1,20 +1,13 @@
-# Music Lab Player v4 – dinamikus háttér és teljes lejátszó
+# Music Lab Player v5 – élénk teljes oldalas háttér
 
-Csak a megjelenítő oldal változott. A v3 adminoldal és a Cloudflare R2 API beállításai maradhatnak.
+A v4 megjelenítő felületre épül. A meglévő `player.js`, `player.css`, `config.js`, `common.js` fájlokat **hagyd meg**.
 
-## Telepítés
-1. A GitHub Pages projektben cseréld le a `player.html` és `player.js` fájlokat.
-2. Töltsd fel az új `player.css` fájlt ugyanabba a mappába.
-3. Hagyd meg a meglévő `config.js` és `common.js` fájlokat. A player.html ezeket használja.
-4. Frissítsd a böngészőt gyorsítótár nélkül.
+1. A GitHub Pages tárhelyen írd felül a `player.html` fájlt az itt találhatóval.
+2. Másold mellé az új `theme-v5.css` és `theme-v5.js` fájlokat.
+3. Frissítsd az oldalt gyorsítótár nélkül.
 
-## Funkciók
-- A művész és album oldal háttérszíne a borítóból mintavételezett színre vált.
-- Az előadóképből fokozatos, elmosódó átmenet vezet az oldal további tartalmába.
-- A legújabb zeneszám kártyája áttetsző és elmosott üveghatású.
-- A minilejátszóra kattintva megnyílik a teljes lejátszó saját, borítóalapú háttérrel.
-- A csúszkával tekerhetsz, láthatod az eltelt és hátralévő időt, működik az előző/következő és a lejátszás/szünet.
+A korábbi felső navigációs sáv eltűnik. Album és teljes lejátszó nézetben egy külön visszalépő gomb marad, hogy a felhasználó ne ragadjon az oldalon. A főoldalra az alsó Előadók gombbal térhetsz vissza.
 
-## Fontos
-A színmintavételhez a böngészőnek CORS-engedéllyel kell tudnia betölteni az R2 képet. Ha a CORS nem engedi a képet Canvasban olvasni, a rendszer semleges háttérre vált. Az R2 CORS AllowedOrigins tartalmazza a GitHub Pages originjét, az AllowedMethods pedig a GET-et.
-A képek és hangfájlok továbbra is publikusak a Public Development URL-en. A megoldás nem éles hozzáférésvédelmi rendszer.
+A színmintavétel az R2 képek böngészőből történő Canvas-hozzáférését használja, ezért a CORS GET hozzáférés továbbra is szükséges. Ha ez nem működik, a rendszer alap bordó háttérrel jelenik meg.
+
+Nincs backend, nincs új API-beállítás. Az adminoldal változatlan.

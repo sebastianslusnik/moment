@@ -1,0 +1,25 @@
+/* V5: artwork color fills the ENTIRE page, with no grey fade at the bottom. */
+:root{--r:110;--g:27;--b:74;background:rgb(var(--r),var(--g),var(--b));transition:--r 1.1s ease,--g 1.1s ease,--b 1.1s ease}
+html,body{min-height:100%;background:rgb(var(--r),var(--g),var(--b))!important}
+body{isolation:isolate}
+#ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse 130% 70% at 50% 0%,rgba(var(--r),var(--g),var(--b),.95) 0%,transparent 85%),
+ linear-gradient(180deg,rgba(var(--r),var(--g),var(--b),.99) 0%,rgba(var(--r),var(--g),var(--b),.94) 52%,rgba(var(--r),var(--g),var(--b),.90) 100%)!important}
+/* Remove the entire old top navigation bar. */
+body>header{display:none!important}
+main{padding-top:0!important;position:relative;z-index:1}
+/* Seamless image-to-background blending. Long mask, no hard cutoff. */
+.hero{height:min(86vh,680px);margin-top:0!important;margin-bottom:-45px;overflow:visible!important;background:transparent!important}
+.heroImage{height:100%;width:100%;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 43%,rgba(0,0,0,.97) 55%,rgba(0,0,0,.65) 75%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 43%,rgba(0,0,0,.97) 55%,rgba(0,0,0,.65) 75%,transparent 100%)!important}
+.hero:after{display:none!important}
+.heroName{bottom:105px!important;text-shadow:0 3px 18px #0009}
+/* Latest release: transparent glass, not a solid grey panel. */
+.latest{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.20)!important;backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);box-shadow:0 8px 28px #00000012}
+/* Preserve the vivid palette in the bottom player and nav. */
+.bottom{background:linear-gradient(transparent,rgba(var(--r),var(--g),var(--b),.9) 35%,rgba(var(--r),var(--g),var(--b),.98))!important}
+.mini,nav{background:rgba(255,255,255,.13)!important;backdrop-filter:blur(28px) saturate(130%);-webkit-backdrop-filter:blur(28px) saturate(130%)}
+.playingMode main{padding-top:15px!important}
+.playingMode .nowPlaying{min-height:calc(100dvh - 50px)}
+.inlineBack{position:relative;z-index:3;display:grid;place-items:center;margin:16px 0 0;background:rgba(255,255,255,.15);border:1px solid #ffffff35;color:white;border-radius:50%;width:43px;height:43px;font-size:30px}
+.albumHero{padding-top:0!important}
+@media(min-width:700px){.hero{height:min(88vh,740px)}}
