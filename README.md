@@ -1,32 +1,27 @@
-# Music Lab R2 – frontend-only tesztverzió
+# Music Lab v3 – mobil zenelejátszó + képfeltöltés
 
-**Nincs backend, Node.js, D1, Worker vagy shell parancs.** HTML/CSS/JS + R2 S3 API (Web Crypto SigV4 presigned URL).
+A projekt kizárólag HTML/CSS/JS + Cloudflare R2 API. Nincs backend, Worker, D1 vagy parancssori telepítés.
 
 ## Fájlok
-- `admin.html`: művészek, albumok, zenék kezelése, feltöltés/törlés.
-- `player.html`: katalógus, keresés, HTML5 audio.
-- `config.js`: publikus R2 URL (ezt egyszer meg kell adni).
-- `r2.js`: böngészős aláírás és R2 kérések.
-- `common.js`, `admin.js`, `player.js`, `style.css`.
+- `player.html`: előadólista → előadóoldal → albumoldal; minilejátszó.
+- `admin.html`: előadó/album/zeneszám és képeik kezelése.
+- `config.js`: publikus R2 URL (a korábban megadott URL már beállítva).
+- `common.js`, `r2.js`, `admin.js`, `player.js`, `style.css`.
 
-## Egyszeri Cloudflare Dashboard-beállítás
-1. Hozz létre vagy használj egy R2 bucketet (pl. `my-music`).
-2. A bucket Settings oldalán kapcsold be a **Public Development URL** (`r2.dev`) hozzáférést teszthez. A kapott `https://pub-...r2.dev` címet add meg a `config.js` `publicBase` mezőjében. Éles használathoz saját domain ajánlott.
-3. Az R2 Overview > API Tokens alatt hozz létre **Object Read & Write** jogosultságú, **csak erre a bucketre** korlátozott S3 API tokent. Jegyezd fel az Account ID, Access Key ID és Secret Access Key értékeket. **Soha ne tedd ezeket a JS fájlokba.**
-4. A bucket **Settings > CORS Policy** részében állítsd be a weboldalad pontos originjét. Példa (a `https://example.com` helyére a saját origin kerül):
+## Használat
+1. A fájlokat együtt töltsd fel a GitHub Pages webhelyedre, felülírva a korábbi változatot.
+2. A Cloudflare R2 bucketben maradjon aktív a Public Development URL és a GitHub Pages origint engedélyező CORS szabály (GET, PUT, DELETE, HEAD, Content-Type).
+3. Az admin.html oldalon add meg a Cloudflare Account ID-t, bucket nevét, Access Key ID-t és Secret Access Key-t. Ne írd ezeket a JS fájlokba.
+4. Kapcsolódás után feltölthetsz előadóképet, albumborítót és zeneszám-borítót. Meglévő elemeknél a Kép csere gomb használható.
+5. A player.html nyitáskor kizárólag az előadókat listázza. Kiválasztás után látható az előadó képe, a legfrissebb zene, a teljes zenelista és az albumok.
 
-    [{"AllowedOrigins":["https://example.com"],"AllowedMethods":["GET","PUT","DELETE","HEAD"],"AllowedHeaders":["Content-Type","Authorization","x-amz-date","x-amz-content-sha256","x-amz-security-token"],"ExposeHeaders":["ETag"],"MaxAgeSeconds":3600}]
+## Meglévő adatok
+A régi catalog.json kompatibilis. A régi zenék createdAt mező nélkül jelennek meg, ezért a legfrissebb zene pontos meghatározásához az újonnan feltöltött számok időbélyegét használjuk. A régi elemekhez utólag képet adhatsz.
 
-   Egyes Cloudflare dashboardok más mezőformátumban jelenítik meg a CORS szabályt. A CORS nem jogosultságkezelés.
-5. Tedd a fájlokat **ugyanarra a HTTPS webes tárhelyre**, vagy nyisd meg helyi webszerverrel. A `file://` megnyitás nem megbízható, és a CORS origin miatt általában nem működik. A publikus URL HTTPS legyen.
-6. Nyisd meg `admin.html`-t, add meg az Account ID-t, bucket nevet és a két API-kulcsot, majd **Kapcsolódás**. Hozz létre művészt, albumot, tölts fel MP3-at. Ezután `player.html`.
-
-## Fontos korlátok
-- Ez **nem biztonságos publikus adminfelület**. A titkos kulcs a böngésző memóriájában van, de a böngésző környezete, kiegészítők, XSS vagy kompromittált oldal ellophatják. Csak saját, megbízható, zárt tesztkörnyezetben használd.
-- A bucket publikus URL-je miatt **minden hangfájl és catalog.json nyilvánosan elérhető**. Ha valóban privát zene kell, backend/Worker vagy más hozzáférésvédelmi megoldás szükséges.
-- A catalog.json egyetlen közös JSON-fájl: több párhuzamos admin mentése felülírhatja egymást. Nincs tranzakció, audit, jogosultsági rendszer vagy visszavonás. Törlés végleges.
-- Első használatkor a hiányzó catalog.json üres katalógusként indul. Az első mentés létrehozza.
-- A browserből történő közvetlen R2 PUT/DELETE kérésekhez megfelelő CORS és S3 aláírás szükséges. Ha CORS vagy 403 hiba van, ellenőrizd a bucket CORS-t, tokent, Account ID-t, bucket nevet és az eszköz óráját. **Valódi Cloudflare fiókon nem teszteltük végponttól végpontig.**
-- Ha a bucket EU vagy US jurisdiction-specifikus endpointot igényel, a `r2.js` alapértelmezett globális endpointját módosítani kell.
-
-Hivatalos dokumentáció: https://developers.cloudflare.com/r2/api/s3/presigned-urls/ ; https://developers.cloudflare.com/r2/buckets/cors/ ; https://developers.cloudflare.com/r2/buckets/public-buckets/
+## Korlátok és biztonság
+- A publikus R2 development URL-en a képek, zenék és catalog.json nyilvánosan elérhetők. Ez **nem valóban zárt rendszer**.
+- Az adminoldal a titkos API-kulcsot böngészőben kezeli. Csak saját, megbízható tesztkörnyezetben használd.
+- A catalog.json közös fájl, párhuzamos adminmódosítások ütközhetnek.
+- Hangfájl maximum 100 MiB, kép maximum 10 MiB. A nagy feltöltés a hálózati és R2 korlátoknak is alávetett.
+- A törlés végleges. Készíts biztonsági mentést a catalog.json fájlról.
+- Valódi Cloudflare-fiókkal végponttól végpontig nem teszteltük.
