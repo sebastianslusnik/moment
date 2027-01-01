@@ -1,0 +1,21 @@
+/* V6: dark, restrained and faithful to the image. No magenta fallback. */
+@property --r{syntax:'<number>';inherits:true;initial-value:23}
+@property --g{syntax:'<number>';inherits:true;initial-value:24}
+@property --b{syntax:'<number>';inherits:true;initial-value:28}
+:root{--r:23;--g:24;--b:28;transition:--r .85s ease,--g .85s ease,--b .85s ease;background:rgb(var(--r),var(--g),var(--b))}
+html,body{min-height:100%;background:rgb(var(--r),var(--g),var(--b))!important}
+body{isolation:isolate}
+#ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(var(--r),var(--g),var(--b),1) 0%,rgba(var(--r),var(--g),var(--b),.96) 100%)!important}
+body>header{display:none!important}
+main{padding-top:0!important;position:relative;z-index:1}
+.hero{height:min(86vh,680px);margin-top:0!important;margin-bottom:-45px;overflow:visible!important;background:transparent!important}
+.heroImage{height:100%;width:100%;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 43%,rgba(0,0,0,.97) 55%,rgba(0,0,0,.65) 75%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 0%,#000 43%,rgba(0,0,0,.97) 55%,rgba(0,0,0,.65) 75%,transparent 100%)!important}
+.hero:after{display:none!important}
+.heroName{bottom:105px!important;text-shadow:0 3px 18px #0009}
+.latest{background:rgba(255,255,255,.085)!important;border:1px solid rgba(255,255,255,.19)!important;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+.bottom{background:linear-gradient(transparent,rgba(var(--r),var(--g),var(--b),.88) 35%,rgba(var(--r),var(--g),var(--b),.98))!important}
+.mini,nav{background:rgba(255,255,255,.11)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.playingMode main{padding-top:15px!important}.playingMode .nowPlaying{min-height:calc(100dvh - 50px)}
+.inlineBack{position:relative;z-index:3;display:grid;place-items:center;margin:16px 0 0;background:rgba(255,255,255,.12);border:1px solid #ffffff30;color:white;border-radius:50%;width:43px;height:43px;font-size:30px}
+.albumHero{padding-top:0!important}
+@media(min-width:700px){.hero{height:min(88vh,740px)}}
