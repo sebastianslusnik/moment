@@ -1,27 +1,20 @@
-# Music Lab v3 – mobil zenelejátszó + képfeltöltés
+# Music Lab Player v4 – dinamikus háttér és teljes lejátszó
 
-A projekt kizárólag HTML/CSS/JS + Cloudflare R2 API. Nincs backend, Worker, D1 vagy parancssori telepítés.
+Csak a megjelenítő oldal változott. A v3 adminoldal és a Cloudflare R2 API beállításai maradhatnak.
 
-## Fájlok
-- `player.html`: előadólista → előadóoldal → albumoldal; minilejátszó.
-- `admin.html`: előadó/album/zeneszám és képeik kezelése.
-- `config.js`: publikus R2 URL (a korábban megadott URL már beállítva).
-- `common.js`, `r2.js`, `admin.js`, `player.js`, `style.css`.
+## Telepítés
+1. A GitHub Pages projektben cseréld le a `player.html` és `player.js` fájlokat.
+2. Töltsd fel az új `player.css` fájlt ugyanabba a mappába.
+3. Hagyd meg a meglévő `config.js` és `common.js` fájlokat. A player.html ezeket használja.
+4. Frissítsd a böngészőt gyorsítótár nélkül.
 
-## Használat
-1. A fájlokat együtt töltsd fel a GitHub Pages webhelyedre, felülírva a korábbi változatot.
-2. A Cloudflare R2 bucketben maradjon aktív a Public Development URL és a GitHub Pages origint engedélyező CORS szabály (GET, PUT, DELETE, HEAD, Content-Type).
-3. Az admin.html oldalon add meg a Cloudflare Account ID-t, bucket nevét, Access Key ID-t és Secret Access Key-t. Ne írd ezeket a JS fájlokba.
-4. Kapcsolódás után feltölthetsz előadóképet, albumborítót és zeneszám-borítót. Meglévő elemeknél a Kép csere gomb használható.
-5. A player.html nyitáskor kizárólag az előadókat listázza. Kiválasztás után látható az előadó képe, a legfrissebb zene, a teljes zenelista és az albumok.
+## Funkciók
+- A művész és album oldal háttérszíne a borítóból mintavételezett színre vált.
+- Az előadóképből fokozatos, elmosódó átmenet vezet az oldal további tartalmába.
+- A legújabb zeneszám kártyája áttetsző és elmosott üveghatású.
+- A minilejátszóra kattintva megnyílik a teljes lejátszó saját, borítóalapú háttérrel.
+- A csúszkával tekerhetsz, láthatod az eltelt és hátralévő időt, működik az előző/következő és a lejátszás/szünet.
 
-## Meglévő adatok
-A régi catalog.json kompatibilis. A régi zenék createdAt mező nélkül jelennek meg, ezért a legfrissebb zene pontos meghatározásához az újonnan feltöltött számok időbélyegét használjuk. A régi elemekhez utólag képet adhatsz.
-
-## Korlátok és biztonság
-- A publikus R2 development URL-en a képek, zenék és catalog.json nyilvánosan elérhetők. Ez **nem valóban zárt rendszer**.
-- Az adminoldal a titkos API-kulcsot böngészőben kezeli. Csak saját, megbízható tesztkörnyezetben használd.
-- A catalog.json közös fájl, párhuzamos adminmódosítások ütközhetnek.
-- Hangfájl maximum 100 MiB, kép maximum 10 MiB. A nagy feltöltés a hálózati és R2 korlátoknak is alávetett.
-- A törlés végleges. Készíts biztonsági mentést a catalog.json fájlról.
-- Valódi Cloudflare-fiókkal végponttól végpontig nem teszteltük.
+## Fontos
+A színmintavételhez a böngészőnek CORS-engedéllyel kell tudnia betölteni az R2 képet. Ha a CORS nem engedi a képet Canvasban olvasni, a rendszer semleges háttérre vált. Az R2 CORS AllowedOrigins tartalmazza a GitHub Pages originjét, az AllowedMethods pedig a GET-et.
+A képek és hangfájlok továbbra is publikusak a Public Development URL-en. A megoldás nem éles hozzáférésvédelmi rendszer.
