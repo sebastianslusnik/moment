@@ -1,4 +1,4 @@
 window.MUSIC_CONFIG = {
-  publicBase: 'https://1121f599eefb26d0ea48fa36f9f1a422.r2.dev',
+  publicBase: 'https://pub-e11c2144427a465395ce28fb8ad839e9.r2.dev',
   catalogKey: 'catalog.json'
 };
