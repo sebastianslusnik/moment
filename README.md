@@ -1,21 +1,22 @@
-# Music Lab Player: Library update
+# Music Lab: English UI and Modern Admin Dashboard
 
-Frontend-only, English-language player with modern SVG icons and device-local playlists.
+## Setup (no backend or terminal)
+1. Upload all files to the same GitHub Pages directory, replacing the previous files. Older theme-v5/v6 files are no longer needed.
+2. The `config.js` file already contains your previously supplied public R2 development URL. Update it only if that URL has changed.
+3. Your R2 bucket CORS policy must allow your website origin, plus GET, PUT, DELETE, HEAD, and the Content-Type request header.
+4. Open `admin.html`, select **Connection**, and enter your Cloudflare Account ID, bucket name, Access Key ID, and Secret Access Key.
+5. Manage artists, albums, tracks, and artwork. The player reads the existing `catalog.json` in R2.
 
-## Install
-1. Back up your existing GitHub Pages files.
-2. Replace `player.html`, `player.js`, and `player.css` with these files.
-3. Keep your current `admin.html` and its files unchanged.
-4. `config.js` and `common.js` are included as compatible reference copies. If you have custom changes, retain your existing versions as long as they expose `catalog()`, `publicURL()`, `blank()`, `art()`, `node()`, `btn()`, `$()`, and `clock()`.
-5. Upload to GitHub Pages and refresh the page without cache.
+## What's new
+- All user-facing UI text in English.
+- Modern responsive dark admin dashboard with sidebar, statistics, recent uploads, and search.
+- Modal editors for artist, album, and track details and artwork.
+- Compatible with existing `catalog.json` structure (`artists`, `albums`, `tracks`, `imageKey`, `coverKey`, `createdAt`).
+- The player retains natural artwork-based backgrounds, near-black default theme, and full-screen playback.
 
-## Library
-- Tap **Library** in the bottom navigation.
-- Tap the square **+** tile to create a playlist.
-- Give it a name and optionally choose a cover photo.
-- Open it, search the catalog to add tracks, use the arrows to reorder, and use the trash icon to remove tracks.
-- Edit or delete playlists from their page.
-
-Playlist names, track IDs, order and compressed cover images are stored in your browser's `localStorage` under `music-lab-playlists-v1`. They are **not** uploaded to Cloudflare, synchronized across devices, or shared with other visitors. Clearing site data or changing browsers/devices can remove them. Browser storage quotas apply.
-
-Tracks and artwork are still loaded from your existing R2 public catalog. This update does not change the admin UI or Cloudflare setup.
+## Important limitations
+- The R2 public development URL makes the catalog, images, and audio publicly accessible. This is not a private deployment.
+- The browser handles your R2 secret key. Use this admin only in a trusted personal testing environment.
+- Concurrent admin edits can overwrite the shared JSON catalog. Back up `catalog.json` before major changes.
+- Audio uploads are capped at 100 MiB and image uploads at 10 MiB. Deletion is permanent.
+- Not tested end-to-end against your live Cloudflare account.
